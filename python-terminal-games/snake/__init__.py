@@ -1,0 +1,1 @@
+"""Beginner terminal Snake project."""
