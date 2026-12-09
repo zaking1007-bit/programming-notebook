@@ -31,6 +31,8 @@ Run the game from the `python-terminal-games/` directory:
 python -m blackjack.main
 ```
 
+You can also run `python3 main.py` from the `blackjack/` directory.
+
 Enter `hit` to draw a card or `stand` to keep your hand. The dealer draws below
 17, then the final hands and running win/loss record are displayed. Enter `y`
 to play another round or `n` to quit.

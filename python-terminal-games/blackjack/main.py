@@ -3,6 +3,13 @@
 from collections.abc import Callable
 from random import Random
 
+# When this file is run directly, make its package's parent importable.
+if __package__ in (None, ""):
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 from blackjack.deck import Deck
 from blackjack.game import Game, PlayerAction, RoundOutcome
 from blackjack.player import Player
