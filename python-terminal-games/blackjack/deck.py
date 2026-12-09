@@ -42,8 +42,18 @@ class Card:
     @property
     def blackjack_value(self) -> int:
         """Return the card's base value, before hand-level Ace adjustments."""
-        # TODO: Map number cards, face cards, and Aces to their base values.
-        raise NotImplementedError
+        # Aces start at 11 so the hand can lower them to 1 if it would bust.
+        if self.rank is Rank.ACE:
+            return 11
+
+        # Face cards all count as 10; number cards use their printed value.
+        if self.rank in (Rank.JACK, Rank.QUEEN, Rank.KING):
+            return 10
+        return int(self.rank.value)
+
+    def __str__(self) -> str:
+        """Return a short name suitable for displaying the card to a player."""
+        return f"{self.rank.value.title()} of {self.suit.value.title()}"
 
 
 @dataclass
@@ -55,21 +65,20 @@ class Deck:
     @classmethod
     def standard(cls) -> "Deck":
         """Create a deck containing one card for every rank/suit pair."""
-        # TODO: Construct and return the 52 unique cards.
-        raise NotImplementedError
+        # Pair every rank with every suit to make one complete 52-card deck.
+        return cls([Card(rank, suit) for suit in Suit for rank in Rank])
 
     def shuffle(self, rng: Random) -> None:
         """Shuffle this deck using the supplied random generator."""
-        # TODO: Use rng so tests and callers can control the shuffle.
-        raise NotImplementedError
+        # Use the caller's generator so a seeded shuffle is repeatable.
+        rng.shuffle(self.cards)
 
     def draw(self) -> Card:
         """Remove and return the next card, raising IndexError if empty."""
-        # TODO: Define which end of the card list is the top of the deck.
-        raise NotImplementedError
+        # The first list element is the top; pop naturally raises on an empty deck.
+        return self.cards.pop(0)
 
     @property
     def remaining(self) -> int:
         """Return the number of cards that have not been drawn."""
-        # TODO: Report the current deck size.
-        raise NotImplementedError
+        return len(self.cards)

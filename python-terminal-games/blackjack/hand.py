@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass, field
 
-from blackjack.deck import Card
+from blackjack.deck import Card, Rank
 
 
 @dataclass
@@ -13,23 +13,27 @@ class Hand:
 
     def add_card(self, card: Card) -> None:
         """Add one card to this hand."""
-        # TODO: Append the card without changing its identity.
-        raise NotImplementedError
+        self.cards.append(card)
 
     @property
     def value(self) -> int:
         """Return the best total, counting Aces as 1 or 11 when appropriate."""
-        # TODO: Count Aces as 11 first, then reduce them while the hand busts.
-        raise NotImplementedError
+        # Start with every Ace worth 11, the highest possible hand value.
+        total = sum(card.blackjack_value for card in self.cards)
+        aces = sum(card.rank is Rank.ACE for card in self.cards)
+
+        # Lower Aces one at a time until the hand is safe or no Aces remain.
+        while total > 21 and aces:
+            total -= 10
+            aces -= 1
+        return total
 
     @property
     def is_blackjack(self) -> bool:
         """Return whether this is a two-card 21."""
-        # TODO: Distinguish a natural Blackjack from a three-card 21.
-        raise NotImplementedError
+        return len(self.cards) == 2 and self.value == 21
 
     @property
     def is_bust(self) -> bool:
         """Return whether this hand's best total exceeds 21."""
-        # TODO: Use the adjusted hand value.
-        raise NotImplementedError
+        return self.value > 21

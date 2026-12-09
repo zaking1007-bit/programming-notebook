@@ -16,5 +16,10 @@ class Player:
 
     def record_result(self, outcome: str) -> None:
         """Record a win or loss; a push leaves the record unchanged."""
-        # TODO: Validate and record the completed round outcome.
-        raise NotImplementedError
+        # Keep the accepted results explicit so a typo cannot corrupt the record.
+        if outcome == "win":
+            self.wins += 1
+        elif outcome == "loss":
+            self.losses += 1
+        elif outcome != "push":
+            raise ValueError(f"Unknown round outcome: {outcome!r}")

@@ -1,8 +1,7 @@
 # Python Terminal Games
 
-Three small, independent Python projects for learning by implementation:
-Blackjack, a civilization simulator, and Snake. The starter code provides
-interfaces and TODOs; it intentionally does not implement game behavior.
+Three small, independent Python learning projects: a completed Blackjack game,
+plus starter projects for a civilization simulator and Snake.
 
 ## Project map
 
