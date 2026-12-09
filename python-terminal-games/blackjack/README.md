@@ -37,6 +37,9 @@ Enter `hit` to draw a card or `stand` to keep your hand. The dealer draws below
 17, then the final hands and running win/loss record are displayed. Enter `y`
 to play another round or `n` to quit.
 
+Cards are shown in compact boxes, with suit colors in interactive terminals.
+Set `NO_COLOR` to disable color.
+
 ## Code organization
 
 - `deck.py`: suits, ranks, cards, and a shuffled/drawable deck.

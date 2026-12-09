@@ -9,10 +9,12 @@ def test_cli_runs_a_round_and_can_exit_without_terminal_io() -> None:
 
     def answer_prompt(prompt: str) -> str:
         # Stand during a round and decline the replay prompt.
-        return "stand" if prompt.startswith("Choose hit or stand") else "n"
+        return "stand" if prompt.startswith("Your move") else "n"
 
     run_cli(answer_prompt, output.append)
 
-    assert any(line.startswith("Final hands:") for line in output)
-    assert any(line.startswith("Record:") for line in output)
+    assert any("BLACKJACK  |  ROUND 1" in line for line in output)
+    assert any(line.strip().startswith("+--------+") for line in output)
+    assert any("FINAL HANDS" in line for line in output)
+    assert any(line.startswith("SESSION RECORD") for line in output)
     assert output[-1] == "Thanks for playing!"
