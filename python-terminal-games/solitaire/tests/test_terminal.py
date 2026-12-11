@@ -1,5 +1,9 @@
 from io import StringIO
+import os
+from pathlib import Path
 from random import Random
+import subprocess
+import sys
 
 from rich.console import Console
 
@@ -33,6 +37,24 @@ def test_cli_accepts_short_quit_and_uses_injected_stats_path(tmp_path) -> None:
     )
     assert "KLONDIKE" in output.getvalue()
     assert "Goodbye" in output.getvalue()
+
+
+def test_main_runs_directly_from_the_solitaire_directory(tmp_path) -> None:
+    package_dir = Path(__file__).resolve().parents[1]
+    env = os.environ.copy()
+    env["HOME"] = str(tmp_path)
+    result = subprocess.run(
+        [sys.executable, "main.py", "--seed", "3"],
+        cwd=package_dir,
+        input="q\n",
+        capture_output=True,
+        text=True,
+        env=env,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr
+    assert "KLONDIKE" in result.stdout
+    assert "Goodbye" in result.stdout
 
 
 def test_help_stays_visible_until_returned_to_game(tmp_path) -> None:

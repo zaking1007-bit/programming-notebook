@@ -4,9 +4,14 @@ from __future__ import annotations
 
 import argparse
 from collections.abc import Callable
+from pathlib import Path
 from random import Random
+import sys
 
 from rich.console import Console
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from solitaire.game import Game, PileRef
 from solitaire.render import BoardRenderer

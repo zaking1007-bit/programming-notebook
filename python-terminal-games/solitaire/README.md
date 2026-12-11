@@ -13,6 +13,9 @@ python -m pip install -r requirements.txt
 python -m solitaire.main
 ```
 
+You can also launch directly from the `solitaire` directory with
+`python main.py`.
+
 By default the game uses classic three-card draws. Start in draw-one mode with
 `python -m solitaire.main --draw-count 1`. An optional `--seed NUMBER` makes a
 shuffle repeatable.
