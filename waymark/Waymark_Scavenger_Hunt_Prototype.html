@@ -2,19 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WAYMARK — Take the less obvious route</title>
+<meta name="theme-color" content="#f3efe4">
+<meta name="description" content="Story-led, GPS-unlocked walking hunts in Tulsa and Broken Arrow, Oklahoma.">
+<title>WAYMARK — Tulsa &amp; Broken Arrow scavenger hunts</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="banner"><strong>INTERACTIVE PROTOTYPE</strong> · Tulsa landmarks · Directions open in Google Maps; GPS, AI generation, login, and email are simulated. Check current access before visiting.</div>
+<div class="banner"><strong>TWO CITY FIELD NOTES</strong> · Story-led walking hunts in Tulsa and Broken Arrow · GPS is requested only when you check in at a stop. Check current access before visiting.</div>
 <header><div class="brand">WAYMARK<span>↗</span></div><nav aria-label="Main navigation"><button data-view="home">Overview</button><button data-view="build">Create a hunt</button><button data-view="host">Host</button><button data-view="join">Join</button><button data-view="lobby">Lobby</button><button data-view="play">Play</button><button data-view="inbox">Demo inbox <span id="mailCount">0</span></button><button data-view="guide">Build notes</button></nav></header>
 <main id="main" tabindex="-1"></main>
-<footer>WAYMARK / A WORKING FRONT-END CONCEPT / YOUR NEXT DISCOVERY IS EARNED.</footer>
+<footer>WAYMARK / TULSA + BROKEN ARROW / YOUR NEXT DISCOVERY IS EARNED.</footer>
 <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 <script src="data/stories.js" defer></script>
 <script src="data/destinations.js" defer></script>
 <script src="domain/creation.js" defer></script>
+<script src="domain/location.js" defer></script>
 <script src="hunts/tulsa.js" defer></script>
+<script src="hunts/broken-arrow.js" defer></script>
 <script src="app.js" defer></script>
 </body>
 </html>

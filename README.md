@@ -9,6 +9,7 @@ A collection of personal web and Python projects.
 - `ai_grocery_list/` - grocery-list app experiments
 - `bias-auditor-web/` - AI bias-auditing tools
 - `games/` - browser-based games
+- `waymark/` - mobile-friendly Tulsa and Broken Arrow story hunts with GPS check-in
 - `tools/contract-analyzer/` - contract analysis scripts
 - `web-apps/` - standalone web apps
 
