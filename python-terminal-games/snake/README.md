@@ -53,17 +53,17 @@ later.
 ### `game.py`
 
 - `Game`: compose the board, snake, food position, score, and random generator.
-- `Game.step(direction)`: optionally accept a direction, move once, resolve
-  food/collisions, and return whether the step ate food.
+- `Game.step(direction)`: provided as an example of composing the snake and
+  food operations for one tick; study it, then implement the other game methods.
 - `Game.is_game_over`: report a wall or self collision.
 - `Game.restart(initial_snake, initial_food)`: restore a known start state and
   clear the score/game-over state.
 
 ### `main.py`
 
-- `run_cli(input_fn, output_fn)`: accept one direction per prompt, display a
-  text board/state, and stop on game over or quit. Do not put movement rules
-  here.
+- `run_cli(input_fn, output_fn)`: implemented as a prompt-based interface with
+  a text board, direction input, invalid-command feedback, and quit/game-over
+  handling. Keep movement rules in the game and snake modules.
 
 ## Milestones
 
@@ -76,12 +76,12 @@ later.
 3. **Food placement** — implement `Food.spawn` with injected randomness and
    the full-board edge case. Learn candidate selection and deterministic
    testing. Pass `tests/test_food.py`.
-4. **Game step** — implement movement, eating, score, collision, and restart.
-   Learn component interaction and state transitions. Pass
-   `tests/test_game.py`.
-5. **Text interface** — implement `run_cli`; display a simple grid or state
-   using existing objects. Learn input/output separation. Add graphics or
-   real-time controls only as an optional later challenge.
+4. **Game state** — study `Game.step`, then implement game-over detection and
+   restart. Learn component interaction and state transitions. Pass
+   `tests/test_game.py` after completing the other methods it depends on.
+5. **Text interface** — study `run_cli` and its injected input/output
+   functions. Learn input/output separation. Add graphics or real-time
+   controls only as an optional later challenge.
 
 ## Python concepts
 

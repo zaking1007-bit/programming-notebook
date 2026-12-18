@@ -14,11 +14,19 @@ class Board:
     height: int
 
     def __post_init__(self) -> None:
-        """Reject dimensions that cannot describe a playable grid."""
-        # TODO: Raise ValueError unless both dimensions are positive.
-        raise NotImplementedError
+        """Validate the board dimensions.
+
+        Raise ``ValueError`` if either ``width`` or ``height`` is zero or
+        negative. Positive dimensions are required for a playable grid.
+        """
+        if self.width <= 0 or self.height <= 0:
+            raise ValueError("Board dimensions must be positive")
 
     def contains(self, position: Coordinate) -> bool:
-        """Return whether a coordinate lies inside the board."""
-        # TODO: Check both lower and upper bounds.
-        raise NotImplementedError
+        """Return whether ``position`` is a valid zero-based board cell.
+
+        Check that x and y are each at least zero, x is less than ``width``,
+        and y is less than ``height``. The upper bounds are exclusive.
+        """
+        x, y = position
+        return 0 <= x < self.width and 0 <= y < self.height
