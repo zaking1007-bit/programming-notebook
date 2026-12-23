@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simple, private revenue and expense check using your own monthly records and targets.">
+  <title>Revenue Leak Auditor</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172033;
+      --muted: #596579;
+      --line: #dce2eb;
+      --paper: #f4f6fa;
+      --card: #fff;
+      --blue: #3156a6;
+      --blue-dark: #233f7c;
+      --blue-soft: #edf2ff;
+      --amber: #805100;
+      --amber-soft: #fff5dc;
+      --green: #216346;
+      --green-soft: #e8f5ee;
+      --radius: 14px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    header {
+      padding: 18px max(20px, calc((100% - 980px) / 2));
+      border-bottom: 1px solid var(--line);
+      background: var(--card);
+    }
+
+    .brand { font-size: 14px; font-weight: 750; letter-spacing: .02em; }
+
+    main { width: min(940px, calc(100% - 32px)); margin: 0 auto; padding: 42px 0 64px; }
+
+    .intro { max-width: 680px; margin-bottom: 26px; }
+    .eyebrow { color: var(--blue); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    h1 { margin: 8px 0; font-size: clamp(30px, 5vw, 44px); line-height: 1.1; letter-spacing: -.035em; }
+    .intro p { margin: 0; max-width: 620px; color: var(--muted); }
+
+    .privacy {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding: 8px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .privacy::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+
+    .panel, .results {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--card);
+      box-shadow: 0 8px 28px rgba(23, 32, 51, .045);
+    }
+
+    .panel { padding: clamp(20px, 4vw, 32px); }
+    fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+    fieldset + fieldset { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
+    legend { margin-bottom: 14px; font-size: 16px; font-weight: 700; }
+    .section-note { margin: -7px 0 16px; color: var(--muted); font-size: 12px; }
+    .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .field { display: grid; align-content: start; gap: 6px; }
+    .field label { font-size: 13px; font-weight: 650; }
+    .hint { color: var(--muted); font-size: 11px; }
+
+    input[type="number"] {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid #c8d0dd;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-size: 15px;
+    }
+    input:focus-visible, button:focus-visible {
+      outline: 3px solid rgba(49, 86, 166, .28);
+      outline-offset: 2px;
+      border-color: var(--blue);
+    }
+
+    .target-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 26px; }
+    button { min-height: 44px; padding: 10px 18px; border: 0; border-radius: 8px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .primary { background: var(--blue); color: #fff; }
+    .primary:hover { background: var(--blue-dark); }
+    .secondary { border: 1px solid var(--line); background: #fff; color: var(--ink); }
+    .form-note { color: var(--muted); font-size: 12px; }
+
+    .results { display: none; margin-top: 24px; padding: clamp(20px, 4vw, 32px); scroll-margin-top: 20px; }
+    .results.visible { display: block; }
+    .results h2 { margin: 0 0 6px; font-size: 23px; }
+    .results-intro { margin: 0 0 20px; color: var(--muted); font-size: 13px; }
+    .summary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 24px; }
+    .summary-card { min-width: 0; padding: 15px; border: 1px solid var(--line); border-radius: 10px; background: #fbfcfe; }
+    .summary-label { display: block; color: var(--muted); font-size: 11px; }
+    .summary-value { display: block; margin-top: 4px; font-size: clamp(19px, 3vw, 25px); font-weight: 750; overflow-wrap: anywhere; }
+    .result-list { display: grid; gap: 10px; }
+    .result-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: start; padding: 15px 0; border-top: 1px solid var(--line); }
+    .result-title { margin: 0 0 3px; font-size: 14px; font-weight: 700; }
+    .result-detail { margin: 0; color: var(--muted); font-size: 12px; }
+    .result-amount { white-space: nowrap; text-align: right; font-size: 14px; font-weight: 700; }
+    .flag { display: inline-block; margin-top: 5px; padding: 3px 8px; border-radius: 999px; background: var(--amber-soft); color: var(--amber); font-size: 10px; font-weight: 700; }
+    .flag.ok { background: var(--green-soft); color: var(--green); }
+    .method-note { margin-top: 20px; padding: 14px 16px; border-radius: 9px; background: var(--blue-soft); color: #34466c; font-size: 12px; }
+    .method-note strong { display: block; margin-bottom: 3px; }
+
+    @media (max-width: 640px) {
+      main { padding-top: 30px; }
+      .field-grid, .target-grid, .summary-grid { grid-template-columns: 1fr; }
+      .result-row { grid-template-columns: 1fr; gap: 8px; }
+      .result-amount { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <header><div class="brand">Revenue Leak Auditor</div></header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div class="eyebrow">Simple monthly check</div>
+      <h1 id="page-title">Find costs worth a closer look.</h1>
+      <p>Compare your monthly sales and expenses with targets you choose. This tool does not assume an industry benchmark or claim that a difference is guaranteed savings.</p>
+      <div class="privacy">Runs in your browser · No account or API required</div>
+    </section>
+
+    <form class="panel" id="audit-form">
+      <fieldset>
+        <legend>1. Enter one month of actual results</legend>
+        <p class="section-note">Use the same reporting period and accounting basis for every amount.</p>
+        <div class="field-grid">
+          <div class="field">
+            <label for="sales">Monthly net sales ($)</label>
+            <input id="sales" name="sales" type="number" min="0.01" step="0.01" placeholder="e.g. 42000" required>
+            <span class="hint">Use sales after discounts and refunds, before expenses.</span>
+          </div>
+          <div class="field">
+            <label for="cogs">Cost of goods sold ($)</label>
+            <input id="cogs" name="cogs" type="number" min="0" step="0.01" placeholder="e.g. 12600" required>
+            <span class="hint">Use actual goods consumed, not just purchases if inventory changed.</span>
+          </div>
+          <div class="field">
+            <label for="labor">Labor cost ($)</label>
+            <input id="labor" name="labor" type="number" min="0" step="0.01" placeholder="e.g. 10500" required>
+          </div>
+          <div class="field">
+            <label for="fees">Payment processing fees ($)</label>
+            <input id="fees" name="fees" type="number" min="0" step="0.01" placeholder="e.g. 1250" required>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. Add your own cost targets (optional)</legend>
+        <p class="section-note">Enter target percentages of net sales from your budget or accountant. Leave blank to see the actual ratio only.</p>
+        <div class="target-grid">
+          <div class="field">
+            <label for="cogs-target">Cost of goods target (%)</label>
+            <input id="cogs-target" name="cogsTarget" type="number" min="0" max="100" step="0.1" placeholder="Optional">
+          </div>
+          <div class="field">
+            <label for="labor-target">Labor target (%)</label>
+            <input id="labor-target" name="laborTarget" type="number" min="0" max="100" step="0.1" placeholder="Optional">
+          </div>
+          <div class="field">
+            <label for="fees-target">Processing fees target (%)</label>
+            <input id="fees-target" name="feesTarget" type="number" min="0" max="100" step="0.1" placeholder="Optional">
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button class="primary" type="submit">Review my numbers</button>
+        <button class="secondary" type="reset">Clear form</button>
+        <span class="form-note">Your figures are not uploaded or saved.</span>
+      </div>
+    </form>
+
+    <section class="results" id="results" aria-labelledby="results-title" aria-live="polite" tabindex="-1">
+      <h2 id="results-title">Monthly review</h2>
+      <p class="results-intro">Ratios and differences below use only the figures and optional targets you entered.</p>
+      <div class="summary-grid" id="summary"></div>
+      <div class="result-list" id="result-list"></div>
+      <div class="method-note">
+        <strong>How to interpret this</strong>
+        “Above target” means the entered cost exceeds your selected target for this month. It is a prompt to investigate, not proof of waste or recoverable savings. Check account definitions and avoid double-counting costs.
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('audit-form');
+    const results = document.getElementById('results');
+    const money = new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
+      maximumFractionDigits: 0
+    });
+
+    function formatMoney(value) {
+      return money.format(value);
+    }
+
+    function addSummary(label, value) {
+      const card = document.createElement('div');
+      card.className = 'summary-card';
+      const title = document.createElement('span');
+      title.className = 'summary-label';
+      title.textContent = label;
+      const amount = document.createElement('span');
+      amount.className = 'summary-value';
+      amount.textContent = value;
+      card.append(title, amount);
+      document.getElementById('summary').append(card);
+    }
+
+    function addCategoryResult(category, sales) {
+      const amount = Number(document.getElementById(category.amountId).value);
+      const targetRaw = document.getElementById(category.targetId).value;
+      const ratio = sales > 0 ? amount / sales * 100 : 0;
+      const row = document.createElement('article');
+      row.className = 'result-row';
+
+      const detail = document.createElement('div');
+      const title = document.createElement('h3');
+      title.className = 'result-title';
+      title.textContent = category.name;
+      const explanation = document.createElement('p');
+      explanation.className = 'result-detail';
+      explanation.textContent = `${formatMoney(amount)} actual cost · ${ratio.toFixed(1)}% of net sales`;
+      detail.append(title, explanation);
+
+      const status = document.createElement('div');
+      status.className = 'result-amount';
+      if (targetRaw === '') {
+        status.textContent = 'No target entered';
+      } else {
+        const target = Number(targetRaw);
+        const targetAmount = sales * target / 100;
+        const difference = amount - targetAmount;
+        const flag = document.createElement('span');
+        flag.className = `flag${difference <= 0 ? ' ok' : ''}`;
+        if (difference > 0) {
+          status.append(`${formatMoney(difference)} above target`, document.createElement('br'));
+          flag.textContent = `Target ${target.toFixed(1)}% · ${formatMoney(targetAmount)}`;
+        } else {
+          status.append('At or below target', document.createElement('br'));
+          flag.textContent = `Target ${target.toFixed(1)}% · ${formatMoney(targetAmount)}`;
+        }
+        status.append(flag);
+      }
+
+      row.append(detail, status);
+      document.getElementById('result-list').append(row);
+    }
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+
+      const sales = Number(form.elements.sales.value);
+      const cogs = Number(form.elements.cogs.value);
+      const grossProfit = sales - cogs;
+      document.getElementById('summary').replaceChildren();
+      document.getElementById('result-list').replaceChildren();
+      addSummary('Monthly net sales', formatMoney(sales));
+      addSummary('Gross profit after goods cost', formatMoney(grossProfit));
+      addSummary('Gross margin', `${(grossProfit / sales * 100).toFixed(1)}%`);
+
+      [
+        { name: 'Cost of goods sold', amountId: 'cogs', targetId: 'cogs-target' },
+        { name: 'Labor', amountId: 'labor', targetId: 'labor-target' },
+        { name: 'Payment processing', amountId: 'fees', targetId: 'fees-target' }
+      ].forEach(category => addCategoryResult(category, sales));
+
+      results.classList.add('visible');
+      results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      results.focus({ preventScroll: true });
+    });
+
+    form.addEventListener('reset', () => {
+      results.classList.remove('visible');
+      document.getElementById('summary').replaceChildren();
+      document.getElementById('result-list').replaceChildren();
+    });
+  </script>
+</body>
+</html>

@@ -6,6 +6,7 @@ A collection of personal web and Python projects.
 
 - `COMMENTARIUM/` - literature discussion app
 - `GROUND/` - GROUND demos, site, and meeting materials
+- `revenue-leak-auditor.html` - standalone browser-based revenue and cost check
 - `ai_grocery_list/` - grocery-list app experiments
 - `bias-auditor-web/` - AI bias-auditing tools
 - `games/` - browser-based games

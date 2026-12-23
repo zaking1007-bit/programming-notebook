@@ -163,6 +163,22 @@ body {
 
 .field { display: flex; flex-direction: column; gap: 6px; }
 .field label { font-size: 10px; color: var(--text-secondary); letter-spacing: 0.06em; }
+.field-hint, .privacy-note { font-size: 11px; color: var(--text-muted); line-height: 1.6; }
+.stepper { display: flex; gap: 10px; margin-bottom: 28px; }
+.step-item { flex: 1; padding-bottom: 10px; border-bottom: 2px solid var(--border); color: var(--text-muted); font-size: 11px; }
+.step-item.active { border-color: var(--accent); color: var(--accent); }
+.step-item strong { display: block; margin-bottom: 3px; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
+.step-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 20px; }
+.step-nav .run-btn { width: auto; flex: 1; margin: 0; }
+.back-btn { padding: 12px 18px; border: 1px solid var(--border-med); border-radius: 8px; background: transparent; color: var(--text-secondary); font-family: var(--font-mono); cursor: pointer; }
+.audit-step[hidden] { display: none; }
+.cross-check { padding: 14px 16px; border-radius: 8px; margin-bottom: 20px; background: var(--surface2); color: var(--text-secondary); font-size: 12px; line-height: 1.7; }
+.cross-check.warning { background: var(--amber-light); color: var(--text-primary); }
+.methodology { margin-top: 20px; padding: 16px; border: 1px solid var(--border); border-radius: 8px; color: var(--text-secondary); font-size: 11px; line-height: 1.7; }
+.methodology summary { color: var(--text-primary); cursor: pointer; font-weight: 500; }
+.methodology ul { padding: 10px 0 0 18px; }
+.methodology code { font-size: 10px; color: var(--accent-dark); }
+.scenario-note { color: var(--text-muted); font-size: 10px; margin-top: 5px; }
 
 input[type="number"], select {
   font-family: var(--font-mono);
@@ -224,28 +240,6 @@ input[type="number"]:focus, select:focus {
   border: 1px solid var(--border);
   cursor: not-allowed;
 }
-
-/* ── LOADING ── */
-.loading-state {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 32px;
-  font-size: 12px;
-  color: var(--text-secondary);
-}
-.loading-state.visible { display: flex; }
-.dot-pulse { display: flex; gap: 5px; }
-.dot-pulse span {
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-  animation: pulse 1.2s ease-in-out infinite;
-}
-.dot-pulse span:nth-child(2) { animation-delay: 0.2s; }
-.dot-pulse span:nth-child(3) { animation-delay: 0.4s; }
-@keyframes pulse { 0%,100%{opacity:0.25} 50%{opacity:1} }
 
 /* ── RESULTS ── */
 .results { display: none; }
@@ -331,13 +325,13 @@ input[type="number"]:focus, select:focus {
 }
 
 /* ── AI REC BOX ── */
-.ai-box {
+.recommendation-box {
   background: linear-gradient(135deg, #17120d 0%, #2a1c14 100%);
   border-radius: var(--radius-lg);
   padding: 24px 28px;
   margin-top: 4px;
 }
-.ai-box-label {
+.recommendation-label {
   font-size: 10px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -347,26 +341,17 @@ input[type="number"]:focus, select:focus {
   align-items: center;
   gap: 6px;
 }
-.ai-dot {
+.status-dot {
   width: 6px; height: 6px;
   border-radius: 50%;
   background: var(--accent);
-  animation: pulse 2s ease-in-out infinite;
 }
-.ai-text {
+.recommendation-text {
   font-family: var(--font-serif);
   font-size: 14px;
   color: #f3e3d8;
   line-height: 1.8;
 }
-.ai-thinking {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--accent-mid);
-  font-size: 12px;
-}
-
 /* ── CTA ── */
 .cta-block {
   background: var(--accent-light);
@@ -431,6 +416,9 @@ input[type="number"]:focus, select:focus {
   .audit-wrap { padding: 0 16px 60px; }
   .card { padding: 22px 18px; }
   .grid-2 { grid-template-columns: 1fr; }
+  .leak-row { flex-wrap: wrap; }
+  .leak-body { flex: 1 1 calc(100% - 18px); }
+  .leak-amount { margin-left: 18px; font-size: 14px; }
   .total-number { font-size: 40px; }
   .cta-block { flex-direction: column; }
   .footer { flex-direction: column; gap: 8px; text-align: center; }
@@ -460,19 +448,14 @@ input[type="number"]:focus, select:focus {
 </nav></header>
 
 
-<nav class="nav">
-  <a href="https://groundai.netlify.app" class="nav-logo">Ground</a>
-  <a href="https://groundai.netlify.app" class="nav-link">← Back to site</a>
-</nav>
-
 <div class="hero">
   <div class="hero-eyebrow">Ground AI · Free Assessment</div>
-  <h1 class="hero-title">Find your <em>revenue leaks</em><br>in under 2 minutes</h1>
-  <p class="hero-sub">Most independent coffee shops lose $2,000–$6,000 per month to fixable inefficiencies. Answer 8 questions and we'll show you exactly where yours are going.</p>
+  <h1 class="hero-title">Find <em>revenue risks</em><br>worth investigating</h1>
+  <p class="hero-sub">Share a few monthly numbers and operating signals. Get a transparent screening view—not an audited loss figure.</p>
   <div class="hero-badges">
     <span class="badge badge-accent">Free · No signup required</span>
     <span class="badge">Takes 90 seconds</span>
-    <span class="badge">Powered by Ground AI</span>
+    <span class="badge">Runs privately in your browser</span>
   </div>
 </div>
 
@@ -481,51 +464,68 @@ input[type="number"]:focus, select:focus {
 
     <!-- FORM -->
     <div id="audit-form">
+      <div class="stepper" aria-label="Audit progress">
+        <div class="step-item active" data-step-indicator="0"><strong>Step 1</strong>Shop numbers</div>
+        <div class="step-item" data-step-indicator="1"><strong>Step 2</strong>Operating signals</div>
+      </div>
+      <div class="audit-step" data-step="0">
       <div class="section">
-        <div class="section-label">Shop basics</div>
+        <div class="section-label">Shop numbers · use a typical recent month</div>
         <div class="grid-2" style="margin-bottom:12px">
           <div class="field">
             <label for="monthly-rev">Monthly revenue ($)</label>
-            <input type="number" id="monthly-rev" placeholder="28000" min="0" />
+            <input type="number" id="monthly-rev" placeholder="e.g. 28000" min="0.01" step="0.01" required />
           </div>
           <div class="field">
             <label for="avg-ticket">Avg ticket size ($)</label>
-            <input type="number" id="avg-ticket" placeholder="6.50" step="0.01" min="0" />
+            <input type="number" id="avg-ticket" placeholder="e.g. 6.50" step="0.01" min="0.01" required />
           </div>
         </div>
         <div class="grid-2">
           <div class="field">
             <label for="labor-cost">Monthly labor cost ($)</label>
-            <input type="number" id="labor-cost" placeholder="9000" min="0" />
+            <input type="number" id="labor-cost" placeholder="e.g. 9000" min="0" step="0.01" required />
           </div>
           <div class="field">
-            <label for="supply-cost">Monthly supply cost ($)</label>
-            <input type="number" id="supply-cost" placeholder="7000" min="0" />
+            <label for="supply-cost">Monthly supply spend ($)</label>
+            <input type="number" id="supply-cost" placeholder="e.g. 7000" min="0" step="0.01" required />
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:12px">
+          <div class="field">
+            <label for="daily-customers">Average daily transactions</label>
+            <input type="number" id="daily-customers" placeholder="e.g. 150" min="1" step="1" required />
+          </div>
+          <div class="field">
+            <label for="open-days">Days open per month</label>
+            <input type="number" id="open-days" value="26" min="1" max="31" step="1" required />
+            <span class="field-hint">Change 26 to match your actual operating days.</span>
           </div>
         </div>
       </div>
 
       <div class="section">
-        <div class="section-label">Operations</div>
-        <div class="grid-2">
-          <div class="field">
-            <label for="daily-customers">Daily customer count</label>
-            <input type="number" id="daily-customers" placeholder="150" min="0" />
-          </div>
-          <div class="field">
-            <label for="rating">Google / Yelp avg rating</label>
-            <select id="rating">
-              <option value="4.5">4.5+ stars</option>
-              <option value="4.0" selected>4.0–4.4 stars</option>
-              <option value="3.5">3.5–3.9 stars</option>
-              <option value="3.0">Below 3.5 stars</option>
-            </select>
-          </div>
-        </div>
+        <div class="section-label">Quick reality check</div>
+        <p class="field-hint">Your reported revenue will be compared with average ticket × daily transactions × days open. This does not change your inputs; it flags a mismatch to review.</p>
+      </div>
+      <div class="step-nav">
+        <span></span>
+        <button type="button" class="run-btn" id="next-step">Continue to operating signals →</button>
+      </div>
       </div>
 
+      <div class="audit-step" data-step="1" hidden>
       <div class="section">
-        <div class="section-label">Known pain points — check all that apply</div>
+        <div class="section-label">Operating signals · check only what you have observed</div>
+        <div class="field" style="margin-bottom:18px">
+          <label for="rating">Google / Yelp average rating</label>
+          <select id="rating">
+            <option value="4.5">4.5+ stars</option>
+            <option value="4.0" selected>4.0–4.4 stars</option>
+            <option value="3.5">3.5–3.9 stars</option>
+            <option value="3.0">Below 3.5 stars</option>
+          </select>
+        </div>
         <div class="check-group">
           <label class="check-row"><input type="checkbox" id="chk-menu" /> My menu hasn't been reviewed or updated in 6+ months</label>
           <label class="check-row"><input type="checkbox" id="chk-labor" /> I often over-staff slow periods or under-staff rushes</label>
@@ -535,44 +535,48 @@ input[type="number"]:focus, select:focus {
           <label class="check-row"><input type="checkbox" id="chk-waste" /> I regularly throw out food or supplies at end of week</label>
         </div>
       </div>
-
-      <button class="run-btn" id="run-btn" onclick="runAudit()">Calculate My Revenue Leaks →</button>
-    </div>
-
-    <!-- LOADING -->
-    <div id="loading-state" class="loading-state">
-      <div class="dot-pulse"><span></span><span></span><span></span></div>
-      <span>Calculating your leaks against industry benchmarks...</span>
+      <p class="privacy-note">This assessment runs in your browser. Your answers are not sent to an AI or analytics service.</p>
+      <div class="step-nav">
+        <button type="button" class="back-btn" id="back-step">← Back</button>
+        <button type="button" class="run-btn" id="run-btn" onclick="runAudit()">Review opportunities →</button>
+      </div>
+      </div>
     </div>
 
     <!-- RESULTS -->
     <div id="results" class="results">
 
       <div class="total-block">
-        <div class="total-eyebrow">Estimated monthly revenue leak</div>
-        <div class="total-number" id="total-num">$0</div>
-        <div class="total-annual" id="total-annual">Analyzing your shop...</div>
+        <div class="total-eyebrow">Potential opportunities · not verified losses</div>
+        <div class="total-number" id="total-num">Review</div>
+        <div class="total-annual" id="total-annual">Validate each signal against your POS, invoices, and schedules.</div>
       </div>
 
-      <div class="leaks-label">Where the money is going</div>
+      <div class="leaks-label">Signals to investigate</div>
+      <div id="cross-check" class="cross-check" role="status"></div>
       <div id="leak-list"></div>
+      <details class="methodology">
+        <summary>How these screening scenarios are calculated</summary>
+        <ul>
+          <li>Labor: monthly labor × 8–12% when scheduling inefficiency is reported.</li>
+          <li>Menu: monthly revenue × 5–8% when the menu has not been reviewed.</li>
+          <li>Waste: monthly supplies × 6–10% when recurring waste is reported.</li>
+          <li>These percentages are illustrative assumptions from this prototype, not independently validated industry benchmarks. The ranges overlap and must not be added together.</li>
+          <li>Upselling, vendor pricing, and review-related traffic are shown as qualitative signals only; this form does not collect enough transaction or invoice detail to price them accurately.</li>
+        </ul>
+      </details>
 
       <hr class="divider" />
 
-      <div class="ai-box">
-        <div class="ai-box-label"><span class="ai-dot"></span> Ground AI · Priority recommendations</div>
-        <div class="ai-text" id="ai-rec">
-          <div class="ai-thinking">
-            <div class="dot-pulse"><span></span><span></span><span></span></div>
-            <span>Generating your action plan...</span>
-          </div>
-        </div>
+      <div class="recommendation-box">
+        <div class="recommendation-label"><span class="status-dot"></span> Suggested next steps</div>
+        <div class="recommendation-text" id="recommendation" aria-live="polite"></div>
       </div>
 
       <div class="cta-block">
         <div class="cta-text">
-          <strong>Ready to plug these leaks?</strong>
-          Ground builds the tools to fix every item above — starting with a free 30-minute strategy call.
+          <strong>Ready to check these opportunities?</strong>
+          Ground can help turn verified findings into an action plan — starting with a free 30-minute strategy call.
         </div>
         <a href="https://groundai.netlify.app#contact" class="cta-btn">Talk to Ground →</a>
       </div>
@@ -583,184 +587,184 @@ input[type="number"]:focus, select:focus {
   </div>
 </div>
 
-<footer class="footer">
-  <span>© 2026 Ground AI Consulting · groundai.netlify.app</span>
-  <span>Estimates based on industry benchmarks. Results vary by location.</span>
-</footer>
-
 <script>
-function fmt(n) {
-  return '$' + Math.round(n).toLocaleString();
+const auditSteps = [...document.querySelectorAll('.audit-step')];
+
+function fmt(amount) {
+  return '$' + Math.round(amount).toLocaleString();
+}
+
+function setStep(step) {
+  auditSteps.forEach((panel, index) => {
+    panel.hidden = index !== step;
+    document.querySelector(`[data-step-indicator="${index}"]`).classList.toggle('active', index === step);
+  });
+  document.querySelector(`[data-step="${step}"] input, [data-step="${step}"] button`).focus();
+}
+
+document.getElementById('next-step').addEventListener('click', () => {
+  const firstStep = auditSteps[0];
+  const invalid = [...firstStep.querySelectorAll('input[required]')].find(input => !input.reportValidity());
+  if (!invalid) setStep(1);
+});
+document.getElementById('back-step').addEventListener('click', () => setStep(0));
+
+function addLeak(list, leak) {
+  const row = document.createElement('div');
+  row.className = 'leak-row';
+  const severity = document.createElement('div');
+  severity.className = `leak-sev ${leak.severity === 'high' ? 'sev-high' : leak.severity === 'medium' ? 'sev-med' : 'sev-low'}`;
+  const body = document.createElement('div');
+  body.className = 'leak-body';
+  const title = document.createElement('div');
+  title.className = 'leak-title';
+  title.textContent = leak.title;
+  const tag = document.createElement('span');
+  tag.className = `leak-tag ${leak.severity === 'high' ? 'tag-high' : leak.severity === 'medium' ? 'tag-med' : 'tag-low'}`;
+  tag.textContent = leak.estimate ? 'Scenario range' : 'Needs records';
+  title.append(' ', tag);
+  const description = document.createElement('div');
+  description.className = 'leak-desc';
+  description.textContent = leak.description;
+  body.append(title, description);
+  const validation = document.createElement('div');
+  validation.className = 'scenario-note';
+  validation.textContent = `Validate with: ${leak.validation}`;
+  body.append(validation);
+  if (leak.formula) {
+    const formula = document.createElement('div');
+    formula.className = 'scenario-note';
+    formula.textContent = leak.formula;
+    body.append(formula);
+  }
+  const amount = document.createElement('div');
+  amount.className = 'leak-amount';
+  amount.textContent = leak.estimate ? `${fmt(leak.estimate[0])}–${fmt(leak.estimate[1])}/mo` : 'Not priced';
+  row.append(severity, body, amount);
+  list.append(row);
 }
 
 function runAudit() {
-  const rev      = parseFloat(document.getElementById('monthly-rev').value)      || 28000;
-  const ticket   = parseFloat(document.getElementById('avg-ticket').value)        || 6.50;
-  const labor    = parseFloat(document.getElementById('labor-cost').value)        || 9000;
-  const supply   = parseFloat(document.getElementById('supply-cost').value)       || 7000;
-  const customers = parseFloat(document.getElementById('daily-customers').value)  || 150;
-  const rating   = parseFloat(document.getElementById('rating').value);
+  const requiredInputs = [...document.querySelectorAll('#audit-form input[required]')];
+  const invalid = requiredInputs.find(input => !input.reportValidity());
+  if (invalid) {
+    setStep(Number(invalid.closest('.audit-step').dataset.step));
+    invalid.focus();
+    return;
+  }
 
-  const chkMenu    = document.getElementById('chk-menu').checked;
-  const chkLabor   = document.getElementById('chk-labor').checked;
-  const chkVendor  = document.getElementById('chk-vendor').checked;
-  const chkUpsell  = document.getElementById('chk-upsell').checked;
-  const chkReviews = document.getElementById('chk-reviews').checked;
-  const chkWaste   = document.getElementById('chk-waste').checked;
+  const value = id => Number(document.getElementById(id).value);
+  const rev = value('monthly-rev');
+  const ticket = value('avg-ticket');
+  const labor = value('labor-cost');
+  const supply = value('supply-cost');
+  const customers = value('daily-customers');
+  const openDays = value('open-days');
+  const rating = value('rating');
+  const signals = {
+    menu: document.getElementById('chk-menu').checked,
+    labor: document.getElementById('chk-labor').checked,
+    vendor: document.getElementById('chk-vendor').checked,
+    upsell: document.getElementById('chk-upsell').checked,
+    reviews: document.getElementById('chk-reviews').checked,
+    waste: document.getElementById('chk-waste').checked
+  };
+  const leaks = [];
+
+  if (signals.upsell) {
+    leaks.push({
+      title: 'Ticket size & add-ons',
+      description: 'You reported missed upselling. Compare add-on attachment rates and average ticket size by item and daypart before estimating recoverable sales.',
+      severity: 'high',
+      validation: 'POS item mix, transaction counts, and a controlled menu or staff-training test.'
+    });
+  }
+  if (signals.labor) {
+    leaks.push({
+      title: 'Labor scheduling',
+      description: 'Compare paid hours with transactions and sales by hour. The scenario range is not a forecast of savings.',
+      severity: 'high',
+      estimate: [labor * 0.08, labor * 0.12],
+      formula: `Scenario only: ${fmt(labor)} monthly labor × 8–12%.`,
+      validation: 'Timecards, schedules, and hourly sales for the same weeks.'
+    });
+  }
+  if (signals.menu) {
+    leaks.push({
+      title: 'Menu performance',
+      description: 'A stale menu is a reason to review contribution margin and sales mix; it does not by itself prove a loss.',
+      severity: 'medium',
+      estimate: [rev * 0.05, rev * 0.08],
+      formula: `Scenario only: ${fmt(rev)} monthly revenue × 5–8%.`,
+      validation: 'Item-level sales, ingredient costs, waste, and preparation time.'
+    });
+  }
+  if (signals.vendor) {
+    leaks.push({
+      title: 'Vendor pricing',
+      description: 'A contract review may find savings, but total supply spend is not the same as overpayment.',
+      severity: 'medium',
+      validation: 'Recent invoices, contract terms, and comparable quotes for the same goods.'
+    });
+  }
+  if (signals.waste) {
+    leaks.push({
+      title: 'Food and supply waste',
+      description: 'Track discarded quantities and purchase costs before attributing a dollar amount to waste.',
+      severity: 'medium',
+      estimate: [supply * 0.06, supply * 0.10],
+      formula: `Scenario only: ${fmt(supply)} monthly supplies × 6–10%.`,
+      validation: 'Waste logs and purchases by ingredient or product over several weeks.'
+    });
+  }
+  if (signals.reviews || rating < 4.0) {
+    leaks.push({
+      title: rating < 4.0 ? 'Customer rating and feedback' : 'Review follow-up',
+      description: 'Review themes can point to service issues, but this audit cannot convert a star rating into lost visits or revenue.',
+      severity: rating < 4.0 ? 'high' : 'low',
+      validation: 'Review themes, visit trends, and customer feedback before and after a specific change.'
+    });
+  }
+
+  const impliedRevenue = ticket * customers * openDays;
+  const variance = Math.abs(impliedRevenue - rev) / rev;
+  const crossCheck = document.getElementById('cross-check');
+  crossCheck.classList.toggle('warning', variance > 0.15);
+  crossCheck.textContent = `Sales cross-check: $${ticket.toFixed(2)} average ticket × ${customers.toLocaleString()} daily transactions × ${openDays} days = ${fmt(impliedRevenue)} implied monthly sales, versus ${fmt(rev)} entered. ${variance > 0.15 ? 'The difference is over 15%; check that these figures cover the same period and use the same tax/refund basis.' : 'These figures are within a 15% screening tolerance.'}`;
+
+  const list = document.getElementById('leak-list');
+  list.replaceChildren();
+  if (leaks.length) {
+    leaks.forEach(leak => addLeak(list, leak));
+    document.getElementById('total-num').textContent = String(leaks.length);
+    document.getElementById('total-annual').textContent = `signal${leaks.length === 1 ? '' : 's'} flagged for validation · scenario ranges are not additive`;
+    const first = leaks[0];
+    document.getElementById('recommendation').textContent = `A place to start is ${first.title.toLowerCase()}. ${first.validation} ${first.estimate ? `The illustrative range shown (${fmt(first.estimate[0])}–${fmt(first.estimate[1])} per month) is a screening assumption, not a measured loss.` : 'This form does not have enough detail to price this opportunity responsibly.'}`;
+  } else {
+    document.getElementById('total-num').textContent = '0';
+    document.getElementById('total-annual').textContent = 'No operating signals were selected; this does not prove there are no losses.';
+    const note = document.createElement('p');
+    note.className = 'leak-desc';
+    note.textContent = 'Review POS trends, invoices, schedules, and waste logs periodically to identify issues that were not covered by this short assessment.';
+    list.append(note);
+    document.getElementById('recommendation').textContent = 'No specific issue was flagged by your answers. For a useful baseline, compare this month with prior periods and review item-level margins, hourly labor, vendor invoices, and recorded waste.';
+  }
 
   document.getElementById('audit-form').style.display = 'none';
-  document.getElementById('loading-state').classList.add('visible');
-
-  setTimeout(() => {
-    const leaks = [];
-
-    if (chkUpsell || ticket < 7) {
-      leaks.push({
-        title: 'Missed upsells & low avg ticket',
-        desc: 'Shops using AI-assisted ordering see 8–15% higher ticket size on average. At your volume, closing half that gap alone moves the needle significantly.',
-        amount: rev * 0.10,
-        sev: 'high',
-        module: 'Ordering AI'
-      });
-    }
-
-    if (chkLabor) {
-      leaks.push({
-        title: 'Labor scheduling inefficiency',
-        desc: 'Overstaffing slow periods and understaffing rushes costs the average shop 8–12% of total labor spend. Demand-based scheduling closes this gap.',
-        amount: labor * 0.10,
-        sev: 'high',
-        module: 'Staff Scheduling'
-      });
-    }
-
-    if (chkMenu) {
-      leaks.push({
-        title: 'Underperforming menu items',
-        desc: 'An unoptimized menu typically carries 20–30% of items that dilute margins or staff time. Pruning and repricing can recover 5–8% of total revenue.',
-        amount: rev * 0.06,
-        sev: 'med',
-        module: 'Menu Optimization'
-      });
-    }
-
-    if (chkVendor) {
-      leaks.push({
-        title: 'Vendor contract overpayment',
-        desc: 'Most independent shops overpay on at least 2 supplier contracts. Renegotiation or switching typically saves 10–15% on flagged invoices.',
-        amount: supply * 0.12,
-        sev: 'med',
-        module: 'Contract Analysis'
-      });
-    }
-
-    if (chkWaste) {
-      leaks.push({
-        title: 'Food & supply waste',
-        desc: 'Without demand forecasting, over-ordering is the default. Shops using data-driven prep reduce waste by 6–10% of total supply spend.',
-        amount: supply * 0.08,
-        sev: 'med',
-        module: 'Forecasting Dashboard'
-      });
-    }
-
-    if (chkReviews || rating <= 3.9) {
-      const reviewLeak = customers * 0.05 * ticket * 30;
-      leaks.push({
-        title: rating < 4.0 ? 'Below-benchmark rating suppressing traffic' : 'Inconsistent review engagement',
-        desc: rating < 4.0
-          ? 'A sub-4.0 rating suppresses new customer acquisition by 15–20%. Addressing the recurring themes in your reviews directly recovers this.'
-          : 'Shops that actively engage reviews see measurably higher return rates and referral traffic.',
-        amount: reviewLeak,
-        sev: rating < 4.0 ? 'high' : 'low',
-        module: 'Sentiment Analysis'
-      });
-    }
-
-    if (leaks.length === 0) {
-      leaks.push({
-        title: 'Baseline efficiency gap vs. top quartile',
-        desc: 'Even well-run shops typically trail top-quartile independents by 5–8% in overall efficiency. Data-driven operations close this gap.',
-        amount: rev * 0.06,
-        sev: 'low',
-        module: 'Operations Dashboard'
-      });
-    }
-
-    leaks.sort((a, b) => b.amount - a.amount);
-    const total = leaks.reduce((s, l) => s + l.amount, 0);
-
-    document.getElementById('total-num').textContent = fmt(total);
-    document.getElementById('total-annual').textContent =
-      fmt(total * 12) + ' annually · based on your inputs vs. industry benchmarks';
-
-    const list = document.getElementById('leak-list');
-    list.innerHTML = '';
-    leaks.forEach(l => {
-      const sevClass = l.sev === 'high' ? 'sev-high' : l.sev === 'med' ? 'sev-med' : 'sev-low';
-      const tagClass = l.sev === 'high' ? 'tag-high' : l.sev === 'med' ? 'tag-med' : 'tag-low';
-      const tagText  = l.sev === 'high' ? 'High impact' : l.sev === 'med' ? 'Medium' : 'Quick win';
-      list.innerHTML += `
-        <div class="leak-row">
-          <div class="leak-sev ${sevClass}"></div>
-          <div class="leak-body">
-            <div class="leak-title">${l.title} <span class="leak-tag ${tagClass}">${tagText}</span></div>
-            <div class="leak-desc">${l.desc}</div>
-          </div>
-          <div class="leak-amount">${fmt(l.amount)}/mo</div>
-        </div>`;
-    });
-
-    document.getElementById('loading-state').classList.remove('visible');
-    document.getElementById('results').classList.add('visible');
-
-    const prompt = `You are Ground, an AI consulting firm for independent coffee shops. A shop owner just completed a revenue leak audit.
-
-Shop profile:
-- Monthly revenue: $${Math.round(rev).toLocaleString()}
-- Avg ticket size: $${ticket.toFixed(2)}
-- Monthly labor: $${Math.round(labor).toLocaleString()}
-- Monthly supplies: $${Math.round(supply).toLocaleString()}
-- Daily customers: ${Math.round(customers)}
-- Rating: ${rating} stars
-- Total estimated monthly leak: ${fmt(total)} (${fmt(total * 12)}/year)
-
-Identified leaks (sorted by size):
-${leaks.map(l => `- ${l.title}: ${fmt(l.amount)}/mo [${l.sev} priority] → Fix with: ${l.module}`).join('\n')}
-
-Write 3–4 sentences of direct, specific recommendations for this owner. Be concrete and name actual dollar amounts. Lead with the single highest-leverage action. Use plain conversational language. No bullet points — write as a short paragraph. End with one sentence about what Ground would implement first and the expected timeline.`;
-
-    fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        model: "claude-sonnet-4-20250514",
-        max_tokens: 1000,
-        messages: [{ role: "user", content: prompt }]
-      })
-    })
-    .then(r => r.json())
-    .then(data => {
-      const text = data.content && data.content[0] && data.content[0].text;
-      document.getElementById('ai-rec').textContent = text || 'Your highest-leverage fix is the top item in the list above. Ground recommends starting there within the next 30 days — most clients see measurable improvement within the first month.';
-    })
-    .catch(() => {
-      document.getElementById('ai-rec').textContent = 'Your highest-leverage fix is the top item in the list above. Ground recommends starting there within the next 30 days — most clients see measurable improvement within the first month.';
-    });
-
-  }, 1200);
+  document.getElementById('results').classList.add('visible');
+  document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function resetAudit() {
   document.getElementById('results').classList.remove('visible');
-  document.getElementById('loading-state').classList.remove('visible');
   document.getElementById('audit-form').style.display = 'block';
-  document.getElementById('ai-rec').innerHTML = `<div class="ai-thinking"><div class="dot-pulse"><span></span><span></span><span></span></div><span>Generating your action plan...</span></div>`;
+  setStep(0);
+  document.getElementById('audit-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 </script>
 <footer class="gnd-footer"><div class="gnd-wrap gnd-footer-row">
 <span>&copy; 2026 Ground AI Consulting &middot; <a href="../index.html">groundai.netlify.app</a></span>
-<span>Prototype tool for demonstration purposes &middot; not legal or financial advice.</span>
+<span>Prototype screening scenarios only; verify with your own records before acting.</span>
 </div></footer>
 </body>
 </html>
