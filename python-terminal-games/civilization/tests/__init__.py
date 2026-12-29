@@ -1,1 +1,0 @@
-"""Civilization pytest suite."""
