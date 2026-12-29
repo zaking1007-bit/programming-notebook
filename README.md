@@ -21,7 +21,7 @@ No remotes are configured for the new repositories.
 ## Projects and materials remaining here
 
 - `ai_grocery_list/` and `web-apps/` - small app experiments
-- `tools/contract-analyzer/` - contract analysis scripts
+- `tools/contract-analyzer/` - contract policy analysis script
 - `revenue-leak-auditor.html` - standalone browser-based audit demo
 - `Codex/` - generated and reference materials
 
