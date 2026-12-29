@@ -1,22 +1,34 @@
 # Programming Notebook
 
-A collection of personal web and Python projects.
+An umbrella repository for personal prototypes and working materials that are
+not yet maintained as standalone projects.
 
-## Projects
+## Standalone local repositories
 
-- `COMMENTARIUM/` - literature discussion app
-- `GROUND/` - GROUND demos, site, and meeting materials
-- `revenue-leak-auditor.html` - standalone browser-based revenue and cost check
-- `ai_grocery_list/` - grocery-list app experiments
-- `bias-auditor-web/` - AI bias-auditing tools
-- `games/` - browser-based games
-- `waymark/` - mobile-friendly Tulsa and Broken Arrow story hunts with GPS check-in
-- `tools/contract-analyzer/` - contract analysis scripts
-- `web-apps/` - standalone web apps
+These projects have been split into sibling repositories under
+`../personal-programming-notebook/`. Their relevant Git history was preserved.
+No remotes are configured for the new repositories.
 
-## Credentials and generated files
+| Repository | Contents |
+| --- | --- |
+| `waymark/` | Mobile-friendly Tulsa and Broken Arrow story hunts |
+| `personal-scavenger-hunts/` | Standalone HTML scavenger hunts and game pages |
+| `python-terminal-games/` | Blackjack, Civilization, Snake, and Solitaire |
+| `commentarium/` | Literature discussion app |
+| `bias-auditor-web/` | AI bias-auditing tools |
+| `ground/` | GROUND demos, site, and meeting materials |
 
-Python clients use the `ANTHROPIC_API_KEY` environment variable rather than
-embedding credentials in source. Keep API keys, generated reports, local input
-documents, and dependency folders out of commits; the repository ignore rules
-cover the common local-only files in this collection.
+## Projects and materials remaining here
+
+- `ai_grocery_list/` and `web-apps/` - small app experiments
+- `tools/contract-analyzer/` - contract policy analysis script
+- `revenue-leak-auditor.html` - standalone browser-based audit demo
+- `Codex/` - generated and reference materials
+
+The local-only `web-apps/omega-pnm-tracker/` directory remains excluded because
+it contains personal records or source data.
+
+## Local files and secrets
+
+Keep API keys, generated reports, local input documents, dependency folders,
+and system files out of commits. The ignore rules cover common local-only files.

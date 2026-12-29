@@ -1,1 +1,0 @@
-"""Beginner Blackjack project."""
